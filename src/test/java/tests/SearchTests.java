@@ -12,6 +12,7 @@ public class SearchTests extends BaseTests {
         StorePage storePage = homePage.clickStore();
         String searchTerm = "Blue";
 
+
         storePage.searchForProduct(searchTerm);
 
         Assert.assertTrue(storePage.getFirstProductTitle().contains(searchTerm),
