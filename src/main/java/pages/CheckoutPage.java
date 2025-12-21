@@ -21,17 +21,22 @@ public class CheckoutPage {
         this.driver = driver;
     }
 
+
+    private void typeText(By field, String text) {
+        driver.findElement(field).clear();
+        driver.findElement(field).sendKeys(text);
+    }
+
     public void enterBillingDetails(String fName, String lName, String address, String city, String zip, String email) {
-        driver.findElement(firstNameField).sendKeys(fName);
-        driver.findElement(lastNameField).sendKeys(lName);
-        driver.findElement(addressField).sendKeys(address);
-        driver.findElement(cityField).sendKeys(city);
-        driver.findElement(postcodeField).sendKeys(zip);
-        driver.findElement(emailField).sendKeys(email);
+        typeText(firstNameField, fName);
+        typeText(lastNameField, lName);
+        typeText(addressField, address);
+        typeText(cityField, city);
+        typeText(postcodeField, zip);
+        typeText(emailField, email);
     }
 
     public String getPageTitle() {
-
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         return wait.until(ExpectedConditions.visibilityOfElementLocated(pageHeading)).getText();
     }

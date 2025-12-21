@@ -27,10 +27,6 @@ public class HomePage {
         return new AccountPage(driver);
     }
 
-    public ContactPage clickContact() {
-        driver.findElement(contactLink).click();
-        return new ContactPage(driver);
-    }
 
     public StorePage clickMenCategory() {
         driver.findElement(menLink).click();
